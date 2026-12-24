@@ -1,12 +1,13 @@
 package com.training.pages;
 
-import com.training.utils.ConfigReader;
+import java.time.Duration;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.time.Duration;
+import com.training.utils.ConfigReader;
 
 public class LoginPage {
     private final WebDriver driver;
