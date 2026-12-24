@@ -5,6 +5,14 @@ import com.training.utils.DriverFactory;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Hooks {
 
@@ -25,8 +33,22 @@ public class Hooks {
     }
 
     @After(value = "not @api", order = 2)
-    public void captureScreenshotStep(Scenario scenario) {
-        System.out.println("[AFTER order=2] Screenshot check step for: " + scenario.getName());
+    public void captureScreenshotOnFailure(Scenario scenario) {
+        System.out.println("[AFTER order=2] Checking scenario status for screenshot: " + scenario.getName());
+        if (scenario.isFailed() && DriverFactory.getDriver() != null) {
+            byte[] png = ((TakesScreenshot) DriverFactory.getDriver()).getScreenshotAs(OutputType.BYTES);
+            scenario.attach(png, "image/png", scenario.getName());
+
+            try {
+                Path dir = Path.of("target", "screenshots");
+                Files.createDirectories(dir);
+                String safeName = scenario.getName().replaceAll("[^a-zA-Z0-9_-]", "_");
+                String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
+                Files.write(dir.resolve(safeName + "_" + timestamp + ".png"), png);
+            } catch (IOException e) {
+                throw new RuntimeException("Failed to save screenshot to disk", e);
+            }
+        }
     }
 
     @After(value = "not @api", order = 1)
