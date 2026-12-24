@@ -1,5 +1,7 @@
 ﻿package com.training.hooks;
 
+import com.training.utils.ConfigReader;
+import com.training.utils.DriverFactory;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
@@ -8,7 +10,7 @@ public class Hooks {
 
     @Before(order = 1)
     public void loadConfig() {
-        System.out.println("[BEFORE order=1] Loading configuration");
+        System.out.println("[BEFORE order=1] Loading config for base.url=" + ConfigReader.get("base.url"));
     }
 
     @Before(value = "@api", order = 2)
@@ -18,7 +20,8 @@ public class Hooks {
 
     @Before(value = "not @api", order = 2)
     public void startDriver() {
-        System.out.println("[BEFORE order=2] Driver startup step (wired to DriverFactory in Level 3)");
+        System.out.println("[BEFORE order=2] Starting WebDriver via DriverFactory");
+        DriverFactory.initDriver();
     }
 
     @After(value = "not @api", order = 2)
@@ -27,7 +30,8 @@ public class Hooks {
     }
 
     @After(value = "not @api", order = 1)
-    public void quitDriverStep() {
-        System.out.println("[AFTER order=1] Driver teardown step");
+    public void quitDriver() {
+        System.out.println("[AFTER order=1] Quitting WebDriver via DriverFactory");
+        DriverFactory.quitDriver();
     }
 }
