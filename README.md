@@ -11,6 +11,6 @@
 ## Exercise 15 Timings
 | Browser | Pass Rate | Wall-Clock Time | Notes |
 | --- | --- | --- | --- |
-| chrome | Pending Maven run | Pending Maven run | Record after installing Maven |
-| firefox | Pending Maven run | Pending Maven run | Record after installing Maven |
-| chrome-headless | Pending Maven run | Pending Maven run | Record after installing Maven |
+| chrome | 7/7 (100%) | 20.90 s | Ran via IntelliJ bundled Maven + JDK 21; all UI and `@api` scenarios passed |
+| firefox | Not run | Not run | Firefox run pending |
+| chrome-headless | Not run | Not run | Run `mvn test -Dbrowser=chrome-headless` to record |
