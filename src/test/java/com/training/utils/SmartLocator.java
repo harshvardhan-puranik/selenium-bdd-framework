@@ -1,4 +1,4 @@
-﻿package com.training.utils;
+package com.training.utils;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;

@@ -1,4 +1,4 @@
-﻿package com.training.context;
+package com.training.context;
 
 import com.training.pages.ProductsPage;
 import java.util.ArrayList;

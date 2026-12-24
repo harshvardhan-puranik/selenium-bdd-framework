@@ -1,4 +1,4 @@
-﻿package com.training.utils;
+package com.training.utils;
 
 import java.util.regex.Pattern;
 

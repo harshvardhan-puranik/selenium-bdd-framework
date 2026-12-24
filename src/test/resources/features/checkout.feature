@@ -1,4 +1,4 @@
-﻿Feature: Checkout
+Feature: Checkout
 
   Scenario: Standard shopper adds items to cart
     Given the shopper is on the login page

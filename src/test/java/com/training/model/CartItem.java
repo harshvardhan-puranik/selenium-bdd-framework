@@ -1,4 +1,4 @@
-﻿package com.training.model;
+package com.training.model;
 
 public class CartItem {
     private final String item;

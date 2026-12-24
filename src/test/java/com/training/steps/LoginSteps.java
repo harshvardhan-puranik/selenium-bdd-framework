@@ -1,4 +1,4 @@
-﻿package com.training.steps;
+package com.training.steps;
 
 import com.training.context.TestContext;
 import com.training.model.Shopper;

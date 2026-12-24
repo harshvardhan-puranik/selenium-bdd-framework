@@ -1,4 +1,4 @@
-﻿package com.training.pages;
+package com.training.pages;
 
 import com.training.utils.ConfigReader;
 import org.openqa.selenium.By;

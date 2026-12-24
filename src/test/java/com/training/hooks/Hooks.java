@@ -1,4 +1,4 @@
-﻿package com.training.hooks;
+package com.training.hooks;
 
 import com.training.utils.ConfigReader;
 import com.training.utils.DriverFactory;

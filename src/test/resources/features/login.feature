@@ -1,4 +1,4 @@
-﻿Feature: Login and Cart
+Feature: Login and Cart
 
   Scenario Outline: Login outcomes
     Given the shopper is on the login page

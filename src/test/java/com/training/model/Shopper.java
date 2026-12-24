@@ -1,4 +1,4 @@
-﻿package com.training.model;
+package com.training.model;
 
 public enum Shopper {
     STANDARD("standard_user", "secret_sauce"),
